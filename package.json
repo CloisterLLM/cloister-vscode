@@ -1,0 +1,231 @@
+{
+  "name": "cloister-vscode",
+  "displayName": "CloisterLLM Runner",
+  "description": "Setup, run, scan, and use CloisterLLM local AI clients (Cloister Chat, Cloister DocAssist, CloisterCode) and local model runners directly inside VS Code.",
+  "version": "0.1.0",
+  "publisher": "CloisterLLM",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/CloisterLLM/cloister-vscode.git"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "AI",
+    "Other",
+    "Machine Learning"
+  ],
+  "keywords": [
+    "local-llm",
+    "cloisterllm",
+    "ollama",
+    "mlx",
+    "llama.cpp",
+    "vllm",
+    "security",
+    "trivy"
+  ],
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "cloisterllm",
+          "title": "CloisterLLM",
+          "icon": "media/cloister-icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "cloisterllm": [
+        {
+          "id": "cloisterllm.clientsView",
+          "name": "CloisterLLM Clients"
+        },
+        {
+          "id": "cloisterllm.runnersView",
+          "name": "Local Model Runners"
+        },
+        {
+          "id": "cloisterllm.safetyView",
+          "name": "Safety First & Controls"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "cloisterllm.refresh",
+        "title": "CloisterLLM: Refresh Status",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "cloisterllm.quickMenu",
+        "title": "CloisterLLM: Quick Actions Menu"
+      },
+      {
+        "command": "cloisterllm.setupClient",
+        "title": "CloisterLLM: Setup / Install Client",
+        "icon": "$(cloud-download)"
+      },
+      {
+        "command": "cloisterllm.startClient",
+        "title": "CloisterLLM: Start Client",
+        "icon": "$(play)"
+      },
+      {
+        "command": "cloisterllm.stopClient",
+        "title": "CloisterLLM: Stop Client",
+        "icon": "$(debug-stop)"
+      },
+      {
+        "command": "cloisterllm.openClientTab",
+        "title": "CloisterLLM: Open Client in VS Code Tab",
+        "icon": "$(window)"
+      },
+      {
+        "command": "cloisterllm.openClientBrowser",
+        "title": "CloisterLLM: Open Client in External Browser",
+        "icon": "$(link-external)"
+      },
+      {
+        "command": "cloisterllm.scanClient",
+        "title": "CloisterLLM: Safety Scan Client",
+        "icon": "$(shield)"
+      },
+      {
+        "command": "cloisterllm.startRunner",
+        "title": "CloisterLLM: Start Model Runner",
+        "icon": "$(play)"
+      },
+      {
+        "command": "cloisterllm.stopRunner",
+        "title": "CloisterLLM: Stop Model Runner",
+        "icon": "$(debug-stop)"
+      },
+      {
+        "command": "cloisterllm.scanWorkspace",
+        "title": "CloisterLLM: Run Safety First Scan (Workspace)",
+        "icon": "$(shield)"
+      },
+      {
+        "command": "cloisterllm.scanAllClients",
+        "title": "CloisterLLM: Run Safety First Scan (All Clients)",
+        "icon": "$(shield)"
+      },
+      {
+        "command": "cloisterllm.checkPrereqs",
+        "title": "CloisterLLM: Check Prerequisites",
+        "icon": "$(checklist)"
+      },
+      {
+        "command": "cloisterllm.stopAll",
+        "title": "CloisterLLM: Stop All Services",
+        "icon": "$(stop-circle)"
+      },
+      {
+        "command": "cloisterllm.openTerminalManager",
+        "title": "CloisterLLM: Open Interactive Runner Terminal",
+        "icon": "$(terminal)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "cloisterllm.refresh",
+          "when": "view == cloisterllm.clientsView || view == cloisterllm.runnersView",
+          "group": "navigation"
+        },
+        {
+          "command": "cloisterllm.openTerminalManager",
+          "when": "view == cloisterllm.clientsView",
+          "group": "navigation"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "cloisterllm.openClientTab",
+          "when": "view == cloisterllm.clientsView && viewItem == client",
+          "group": "inline@1"
+        },
+        {
+          "command": "cloisterllm.startClient",
+          "when": "view == cloisterllm.clientsView && viewItem == client",
+          "group": "inline@2"
+        },
+        {
+          "command": "cloisterllm.stopClient",
+          "when": "view == cloisterllm.clientsView && viewItem == client",
+          "group": "inline@3"
+        },
+        {
+          "command": "cloisterllm.setupClient",
+          "when": "view == cloisterllm.clientsView && viewItem == client",
+          "group": "cloister@1"
+        },
+        {
+          "command": "cloisterllm.scanClient",
+          "when": "view == cloisterllm.clientsView && viewItem == client",
+          "group": "cloister@2"
+        },
+        {
+          "command": "cloisterllm.openClientBrowser",
+          "when": "view == cloisterllm.clientsView && viewItem == client",
+          "group": "cloister@3"
+        },
+        {
+          "command": "cloisterllm.startRunner",
+          "when": "view == cloisterllm.runnersView && viewItem == runner",
+          "group": "inline@1"
+        },
+        {
+          "command": "cloisterllm.stopRunner",
+          "when": "view == cloisterllm.runnersView && viewItem == runner",
+          "group": "inline@2"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "CloisterLLM Runner",
+      "properties": {
+        "cloisterllm.runnerScriptPath": {
+          "type": "string",
+          "default": "",
+          "description": "Absolute path to CloisterLLM Runner script (bin/llm_client.sh). Leave empty to auto-detect in the current workspace."
+        },
+        "cloisterllm.workspaceDir": {
+          "type": "string",
+          "default": "",
+          "description": "Optional override for WORKSPACE_DIR passed to CloisterLLM Runner."
+        },
+        "cloisterllm.autoRefreshSeconds": {
+          "type": "number",
+          "default": 15,
+          "minimum": 5,
+          "description": "Interval (in seconds) to poll local client and runner health."
+        },
+        "cloisterllm.safetyFirst": {
+          "type": "boolean",
+          "default": true,
+          "description": "Pass SAFETY_FIRST=1 to CloisterLLM Runner so repos/models are scanned before execution."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "esbuild src/extension.ts --bundle --platform=node --format=cjs --external:vscode --outfile=dist/extension.js --sourcemap",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test test/*.test.mjs",
+    "package": "npm run build && npx @vscode/vsce package --no-dependencies"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "@types/vscode": "^1.85.0",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.8.0"
+  }
+}

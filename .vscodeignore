@@ -1,0 +1,10 @@
+.git/**
+.github/**
+src/**
+test/**
+node_modules/**
+dist/*.test.cjs
+*.vsix
+tsconfig.json
+.gitignore
+.trivyignore.yaml

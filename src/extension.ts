@@ -93,7 +93,7 @@ export function activate(context: vscode.ExtensionContext): void {
     vscode.commands.registerCommand("cloisterllm.openClientTab", async (item?: ClientTreeItem) => {
       const spec = await pickClient(item);
       if (spec) {
-        openClientWebview(spec);
+        await openClientWebview(spec);
       }
     }),
     vscode.commands.registerCommand("cloisterllm.openClientBrowser", async (item?: ClientTreeItem) => {

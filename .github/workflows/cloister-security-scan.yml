@@ -58,4 +58,3 @@ jobs:
           trivyignores: '.trivyignore.yaml'
           format: 'table'
           exit-code: '1'
-YAML
